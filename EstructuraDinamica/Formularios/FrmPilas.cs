@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Windows.Forms;
 
 namespace EstructuraDinamica.Formularios
@@ -48,11 +49,16 @@ namespace EstructuraDinamica.Formularios
         }
 
         private void btnPeek_Click(object sender, EventArgs e)
+        
         {
-            int elemento = pila.Peek();
-            lblFila.Text = MostrarElementos();
-            MessageBox.Show($"{elemento}");
-            
+            try
+            {
+                MessageBox.Show($"{pila.Peek()}", "Ultimo elemento ingresado", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (InvalidOperationException)
+            {
+                MessageBox.Show("Ingrese un numero valido");
+            }
         }
     }
 }
